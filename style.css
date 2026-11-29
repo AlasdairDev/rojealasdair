@@ -460,6 +460,10 @@ h1 em {
 }
 .row a:hover { padding-left:14px; background:rgba(255,255,255,.022); }
 .row a:hover::before { transform:scaleY(1); }
+.row a.is-static { cursor:default; }
+.row a.is-static:hover { padding-left:0; background:none; }
+.row a.is-static:hover::before { transform:scaleY(0); }
+.row a.is-static:hover .r-title { color:var(--fg); }
 
 .r-no {
   font-family:var(--mono);
