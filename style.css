@@ -1019,6 +1019,9 @@ blockquote {
 
   .hero-cols { grid-template-columns:1fr; gap:26px; }
   .spec { max-width:560px; }
+  .statement { max-width:64ch; }
+  .bio > p:not(.bio-lead) { max-width:70ch; }
+  .f-a p { max-width:74ch; }
   .label-grid { grid-template-columns:1fr; gap:34px; }
   .seal-wrap { order:-1; align-items:flex-start; }
   .about-grid { grid-template-columns:1fr; grid-template-areas:"photo" "bio" "table"; gap:28px; }
@@ -1033,8 +1036,8 @@ blockquote {
 
 @media (min-width:641px) and (max-width:1080px) {
   .about-grid {
-    grid-template-columns:minmax(0, 240px) minmax(0, 1fr);
-    grid-template-areas:"photo table" "bio bio";
+    grid-template-columns:minmax(0, clamp(200px, 30vw, 280px)) minmax(0, 1fr);
+    grid-template-areas:"bio bio" "photo table";
     column-gap:32px;
     row-gap:28px;
   }
@@ -1056,6 +1059,17 @@ blockquote {
 
   .r-tags { display:none; }
   .row a { grid-template-columns:34px minmax(0, 1.15fr) minmax(0, 1.05fr) 14px; }
+
+  .filter, .contact-links a, .arrow-link, .monogram,
+  .label-socials a, .cert-more a, .ledger-foot a,
+  .disclosure a, .sec-meta.link { position:relative; }
+  .filter::after, .contact-links a::after, .arrow-link::after,
+  .monogram::after, .label-socials a::after, .cert-more a::after,
+  .ledger-foot a::after, .disclosure a::after, .sec-meta.link::after {
+    content:'';
+    position:absolute;
+    inset:-10px -6px;
+  }
 }
 
 @media (max-width:640px) {
